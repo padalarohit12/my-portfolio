@@ -3,9 +3,9 @@
 <head>
     <!-- HEAD: Meta-information, styles, and external scripts. -->
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Rohit Padala — Product Designer & Developer</title>
-    
+
     <!-- External Libraries: Tailwind CSS, Lucide Icons, GSAP, and DotLottie for animations -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- SEO & Favicon: Essential for search engines and browser tabs -->
     <meta name="author" content="Rohit Padala" />
     <link rel="icon" href="/favicon.ico" />
@@ -30,6 +30,11 @@
             --accent-color-glow: rgba(139, 92, 246, 0.75);
             --bg-primary: #0A0F1E; /* Deep navy blue */
         }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-primary);
@@ -37,25 +42,71 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
+
         .highlight-accent::after {
             content: '.';
             color: var(--accent-color);
         }
+
         .name-highlight {
             color: var(--accent-color);
             font-weight: 800;
         }
+
         .rotating-text-char {
             display: inline-block;
             opacity: 0;
             transform: translateY(20px);
             margin-right: 1px;
         }
+
         #contact-canvas {
-            width: 100%; height: 100%; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
         }
-        #project-modal { backdrop-filter: blur(8px); }
-        #project-modal .close-btn { background: rgba(139, 92, 246, 0.2); border: 1px solid var(--accent-color); }
+
+        #project-modal {
+            backdrop-filter: blur(8px);
+        }
+
+        #project-modal .close-btn {
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid var(--accent-color);
+        }
+
+        /* Mobile-specific refinements */
+        @media (max-width: 640px) {
+            nav {
+                max-width: 95%;
+            }
+
+            #projects-grid > div img {
+                height: 180px;
+            }
+
+            section {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .timeline-container {
+                padding-left: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                word-break: break-word;
+            }
+
+            .hero-wrapper {
+                padding-top: 5rem;
+            }
+        }
     </style>
 </head>
 
@@ -67,219 +118,501 @@
     </a>
 
     <!-- NAVBAR: Sticky, Glassmorphism Pill Design -->
-    <header>
-        <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-full px-2 py-1.5 shadow-lg shadow-black/20 flex items-center gap-1" aria-label="Primary Navigation">
-            <button type="button" class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-slate-200 hover:bg-slate-800/80 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-violet-400" aria-controls="mobile-drawer" aria-expanded="false" id="nav-toggle">
+    <header class="pointer-events-none fixed top-0 left-0 right-0 z-40 flex justify-center pt-3 pb-2">
+        <nav class="pointer-events-auto bg-slate-900/60 backdrop-blur-xl border border-white/10 rounded-full px-2 py-1.5 shadow-lg shadow-black/20 flex items-center justify-between gap-1 w-[95%] max-w-xl"
+             aria-label="Primary Navigation">
+            <!-- Brand / Name -->
+            <a href="#home" class="hidden xs:flex items-center gap-2 px-3 py-1.5 rounded-full text-slate-200 hover:bg-white/5">
+                <span class="w-6 h-6 rounded-full bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-[10px] font-bold text-violet-300">RP</span>
+                <span class="text-xs font-semibold text-slate-200">Rohit Padala</span>
+            </a>
+
+            <!-- Mobile toggle -->
+            <button type="button"
+                    class="md:hidden inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-slate-200 hover:bg-slate-800/80 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-violet-400"
+                    aria-controls="mobile-drawer" aria-expanded="false" id="nav-toggle">
                 <i data-lucide="menu" class="w-4 h-4" aria-hidden="true"></i>
                 <span class="sr-only">Menu</span>
             </button>
+
+            <!-- Desktop nav -->
             <div id="primary-nav-links" class="hidden md:flex items-center gap-1" role="menubar">
-                <a href="#home" class="nav-link relative px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400" role="menuitem"><span class="inline-flex items-center gap-1.5"><i data-lucide="home" class="w-4 h-4 opacity-80" aria-hidden="true"></i>Home</span></a>
-                <a href="#about" class="nav-link relative px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400" role="menuitem"><span class="inline-flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 opacity-80" aria-hidden="true"></i>About</span></a>
-                <a href="#work" class="nav-link relative px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400" role="menuitem"><span class="inline-flex items-center gap-1.5"><i data-lucide="briefcase" class="w-4 h-4 opacity-80" aria-hidden="true"></i>Work</span></a>
-                <a href="#projects" class="nav-link relative px-3 py-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400" role="menuitem"><span class="inline-flex items-center gap-1.5"><i data-lucide="layers" class="w-4 h-4 opacity-80" aria-hidden="true"></i>Projects</span></a>
-                <a href="#contact" class="nav-link relative ml-1 px-3 py-1.5 rounded-full bg-violet-500 text-slate-900 font-semibold hover:bg-violet-400 transition focus:outline-none focus:ring-2 focus:ring-violet-400" role="menuitem"><span class="inline-flex items-center gap-1.5"><i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>Contact</span></a>
+                <a href="#home"
+                   class="nav-link relative px-3 py-1.5 rounded-full text-xs lg:text-sm text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400"
+                   role="menuitem">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="home" class="w-4 h-4 opacity-80" aria-hidden="true"></i>Home
+                    </span>
+                </a>
+                <a href="#about"
+                   class="nav-link relative px-3 py-1.5 rounded-full text-xs lg:text-sm text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400"
+                   role="menuitem">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="user" class="w-4 h-4 opacity-80" aria-hidden="true"></i>About
+                    </span>
+                </a>
+                <a href="#work"
+                   class="nav-link relative px-3 py-1.5 rounded-full text-xs lg:text-sm text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400"
+                   role="menuitem">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="briefcase" class="w-4 h-4 opacity-80" aria-hidden="true"></i>Work
+                    </span>
+                </a>
+                <a href="#projects"
+                   class="nav-link relative px-3 py-1.5 rounded-full text-xs lg:text-sm text-slate-300 hover:text-white hover:bg-white/10 transition focus:outline-none focus:ring-2 focus:ring-violet-400"
+                   role="menuitem">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="layers" class="w-4 h-4 opacity-80" aria-hidden="true"></i>Projects
+                    </span>
+                </a>
+                <a href="#contact"
+                   class="nav-link relative ml-1 px-3 py-1.5 rounded-full bg-violet-500 text-slate-900 text-xs lg:text-sm font-semibold hover:bg-violet-400 transition focus:outline-none focus:ring-2 focus:ring-violet-400"
+                   role="menuitem">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>Contact
+                    </span>
+                </a>
             </div>
         </nav>
-        <div id="mobile-drawer" class="md:hidden fixed top-[60px] left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md rounded-2xl border border-white/10 bg-slate-900/80 backdrop-blur-xl shadow-xl shadow-black/20 hidden transition-all duration-300" role="dialog" aria-modal="true">
+
+        <!-- Mobile drawer -->
+        <div id="mobile-drawer"
+             class="md:hidden fixed top-[64px] left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-sm rounded-2xl border border-white/10 bg-slate-900/90 backdrop-blur-xl shadow-xl shadow-black/30 hidden transition-all duration-200 origin-top">
             <div class="p-2 flex flex-col">
-                <a href="#home" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">Home</a>
-                <a href="#about" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">About</a>
-                <a href="#work" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">Work</a>
-                <a href="#projects" class="px-4 py-3 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">Projects</a>
-                <a href="#contact" class="mt-2 px-4 py-3 rounded-xl bg-violet-500 text-slate-900 font-semibold hover:bg-violet-400 focus:outline-none">Contact</a>
+                <a href="#home" class="px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">Home</a>
+                <a href="#about" class="px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">About</a>
+                <a href="#work" class="px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">Work</a>
+                <a href="#projects" class="px-4 py-3 rounded-xl text-sm text-slate-200 hover:bg-white/10 focus:outline-none focus:bg-white/10">Projects</a>
+                <a href="#contact" class="mt-2 px-4 py-3 rounded-xl text-sm bg-violet-500 text-slate-900 font-semibold hover:bg-violet-400 focus:outline-none">Contact</a>
             </div>
         </div>
     </header>
 
     <!-- Project Modal for Case Studies -->
-    <div id="project-modal" class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4 overflow-y-auto" aria-hidden="true">
-        <div id="modal-content" class="bg-slate-900 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 relative"></div>
-        <button id="close-modal" class="absolute top-4 right-4 close-btn text-white p-2 rounded-full hover:bg-violet-500 transition w-10 h-10 flex items-center justify-center" aria-label="Close project modal"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div id="project-modal"
+         class="fixed inset-0 bg-black/80 hidden z-50 flex items-center justify-center p-4 overflow-y-auto"
+         aria-hidden="true">
+        <div id="modal-content"
+             class="bg-slate-900 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 relative"></div>
+        <button id="close-modal"
+                class="absolute top-4 right-4 close-btn text-white p-2 rounded-full hover:bg-violet-500 transition w-10 h-10 flex items-center justify-center"
+                aria-label="Close project modal">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
     </div>
 
     <!-- Main Content Wrapper -->
-    <main>
-        
-    <!-- HERO SECTION -->
-    <section id="home" class="min-h-screen relative flex flex-col pt-[80px] text-gray-300 overflow-hidden">
-        <dotlottie-player src="https://lottie.host/22aefef3-e539-4774-b7f4-ba340459f19c/Wj9orzqiry.lottie" autoplay loop style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.3;" aria-hidden="true"></dotlottie-player>
-        <div class="flex-grow flex flex-col items-center justify-center text-center px-4 pt-8 pb-16 relative z-10">
-            <div data-fade-in>
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-tight max-w-4xl mb-4">
-                    Hi, I'm <span class="name-highlight">Rohit</span><br />
-                    <span class="inline-block h-[1.2em] sm:h-[1.2em] lg:h-[1.2em] overflow-hidden align-bottom">
-                        <span id="rotating-text" class="mx-1 text-violet-400" aria-live="polite"></span>
+    <main class="pt-20">
+
+        <!-- HERO SECTION -->
+        <section id="home" class="min-h-[90vh] relative flex flex-col text-gray-300 overflow-hidden">
+            <dotlottie-player
+                src="https://lottie.host/22aefef3-e539-4774-b7f4-ba340459f19c/Wj9orzqiry.lottie"
+                autoplay
+                loop
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.35;"
+                aria-hidden="true">
+            </dotlottie-player>
+
+            <div class="hero-wrapper flex-grow flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-8 pb-16 relative z-10 max-w-4xl mx-auto">
+                <div data-fade-in>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold text-white leading-tight mb-4">
+                        Hi, I'm <span class="name-highlight">Rohit</span><br />
+                        <span class="inline-block h-[1.2em] overflow-hidden align-bottom">
+                            <span id="rotating-text" class="mx-1 text-violet-400" aria-live="polite"></span>
+                        </span>
+                    </h1>
+                </div>
+                <div data-fade-in data-delay="0.2">
+                    <p class="text-sm sm:text-base lg:text-lg text-slate-400 max-w-xl mx-auto mb-8">
+                        I build robust, human-centered digital experiences from concept to cloud.
+                    </p>
+                </div>
+                <div data-fade-in data-delay="0.4" class="flex flex-col sm:flex-row items-center gap-3">
+                    <a href="#contact"
+                       class="inline-flex items-center gap-2 bg-violet-500 text-slate-900 px-6 py-3 rounded-md text-sm sm:text-base font-semibold hover:bg-violet-400 transition-colors duration-200 shadow-lg shadow-violet-500/20 hover:shadow-violet-400/30"
+                       aria-label="Connect with Rohit">
+                        Let's connect <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#projects"
+                       class="inline-flex items-center gap-2 text-sm sm:text-base text-slate-200 hover:text-white">
+                        View projects
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about"
+                 class="relative py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-slate-900/95 via-slate-900 to-slate-900"
+                 aria-labelledby="about-heading">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- About Text -->
+                <div data-fade-in>
+                    <h2 id="about-heading" class="text-2xl sm:text-3xl font-bold mb-6 text-violet-400">About Me</h2>
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-4">
+                        Product designer–developer turning AI, computer vision, and full-stack complexity into interfaces teams can ship with confidence.
+                    </p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                        With a computer science background, the work focuses on human-centred problem solving: frame the problem, prototype fast, validate with users, and deliver robust systems that scale from web to mobile.
+                    </p>
+                    <div class="space-y-3 mb-8 text-sm sm:text-base">
+                        <div class="flex items-start gap-3">
+                            <span class="text-violet-400 mt-1">•</span>
+                            <p class="text-slate-300">
+                                Led a 26-member team on a Python-based AI voice assistant and a real-time intruder-detection system with OpenCV.
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-violet-400 mt-1">•</span>
+                            <p class="text-slate-300">
+                                Migrated a CV prototype from Streamlit to a Kotlin mobile app, delivering a working path from concept to deployment.
+                            </p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-violet-400 mt-1">•</span>
+                            <p class="text-slate-300">
+                                Interned at Robocoupler, shipping cloud-backed features with a focus on reliability and performance.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mb-8">
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-200 mb-3">Core Tech</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-xs sm:text-sm border border-slate-700">Python</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-xs sm:text-sm border border-slate-700">OpenCV</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-xs sm:text-sm border border-slate-700">Flask</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-xs sm:text-sm border border-slate-700">Kotlin</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-xs sm:text-sm border border-slate-700">React</span>
+                            <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-xs sm:text-sm border border-slate-700">Cloud (GCP/AWS)</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#projects"
+                           class="bg-violet-500 text-slate-900 font-semibold py-2.5 px-5 rounded-md text-sm sm:text-base hover:bg-violet-400 transition">
+                            See selected work
+                        </a>
+                        <a href="mailto:padala.rohit12@gmail.com"
+                           class="text-violet-400 hover:text-violet-300 font-medium text-sm sm:text-base">
+                            Collaborate →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lottie Animation Container (hidden on small, shows from md up) -->
+                <div id="about-lottie-container"
+                     class="relative w-full h-72 sm:h-80 md:h-[420px] lg:h-[500px] flex items-center justify-center"
+                     data-fade-in data-delay="0.2" aria-hidden="true">
+                    <dotlottie-wc
+                        src="https://lottie.host/7442a4f4-9d79-4aeb-ac49-b0fc116eb57b/Xtl2RagDYb.lottie"
+                        style="width: 100%; height: 100%; max-width: 420px; max-height: 420px;"
+                        autoplay
+                        loop>
+                    </dotlottie-wc>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORK/EXPERIENCE TIMELINE -->
+        <section id="work" class="py-20 sm:py-24 px-4 sm:px-6 bg-slate-900">
+            <div class="max-w-3xl mx-auto" data-fade-in>
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 highlight-accent">My Journey</h2>
+                <div class="timeline-container relative border-l-2 border-slate-700 pl-7 sm:pl-10">
+                    <!-- Experience 1 -->
+                    <div class="mb-10 sm:mb-12 group relative">
+                        <div class="absolute -left-[13px] sm:-left-3.5 top-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full border-[3px] sm:border-4 border-slate-900 bg-violet-500 transition-all duration-300 group-hover:scale-125"></div>
+                        <p class="text-xs sm:text-sm text-slate-400">Aug 2025 – Sep 2025</p>
+                        <h3 class="text-lg sm:text-xl font-bold mt-1 group-hover:text-violet-400 transition-colors">
+                            Full-Stack Development Intern — Robocoupler
+                        </h3>
+                        <p class="mt-2 text-sm sm:text-base text-slate-300">
+                            Shipped cloud-backed web features with a focus on reliability, performance, and clean release practices.
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2 text-[10px] sm:text-xs">
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Full-stack</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Cloud</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Reliability</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Performance</span>
+                        </div>
+                        <ul class="mt-3 space-y-2 text-sm sm:text-base text-slate-300">
+                            <li>• Implemented backend and query optimizations that reduced p95 latency by <b class="text-white">35%</b> and stabilized error rates.</li>
+                            <li>• Added CI checks and rollout guards that cut post-release incidents by <b class="text-white">40%</b> over multiple releases.</li>
+                            <li>• Partnered with design/product to ship a core feature, improving user task completion by <b class="text-white">28%</b>.</li>
+                        </ul>
+                        <details class="mt-3 text-xs sm:text-sm text-slate-400">
+                            <summary class="cursor-pointer hover:text-violet-300">View impact (STAR)</summary>
+                            <div class="mt-2 space-y-1">
+                                <p><b class="text-slate-300">Situation:</b> Production services had intermittent latency spikes and reliability gaps.</p>
+                                <p><b class="text-slate-300">Task:</b> Improve p95 performance and release safety while shipping new features.</p>
+                                <p><b class="text-slate-300">Action:</b> Profiled hotspots, added caching, introduced CI gates, and aligned on performance SLOs.</p>
+                                <p><b class="text-slate-300">Result:</b> Achieved significant latency reduction and fewer incidents while shipping a key feature with measurable adoption.</p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Experience 2 -->
+                    <div class="mb-4 sm:mb-0 group relative">
+                        <div class="absolute -left-[13px] sm:-left-3.5 top-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full border-[3px] sm:border-4 border-slate-900 bg-violet-500 transition-all duration-300 group-hover:scale-125"></div>
+                        <p class="text-xs sm:text-sm text-slate-400">June 2025 – August 2025</p>
+                        <h3 class="text-lg sm:text-xl font-bold mt-1 group-hover:text-violet-400 transition-colors">
+                            Team Leader — AI & CV Projects
+                        </h3>
+                        <p class="mt-2 text-sm sm:text-base text-slate-300">
+                            Led a 26-person team to design, build, and ship working prototypes in AI voice and real-time computer vision.
+                        </p>
+                        <div class="mt-3 flex flex-wrap gap-2 text-[10px] sm:text-xs">
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">26 teammates</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Realtime CV</span>
+                            <span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">OpenCV + ML</span>
+                        </div>
+                        <ul class="mt-3 space-y-2 text-sm sm:text-base text-slate-300">
+                            <li>• Delivered a Python AI voice assistant (OpenAI API, gTTS) and a real-time intruder-detection pipeline (OpenCV/ML).</li>
+                            <li>• Defined sprints and integration checkpoints across design, backend, and deployment to ensure predictable delivery.</li>
+                            <li>• Tuned models and thresholds to achieve target precision/recall within real-time latency budgets for live demos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="py-20 sm:py-24 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto" data-fade-in>
+                <h2 class="text-2xl sm:text-3xl font-bold text-center mb-10 sm:mb-12 highlight-accent">
+                    Selected Works
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group"
+                         role="article" aria-labelledby="proj-one-dock-title">
+                        <div class="relative">
+                            <img src="./media/onedock.png"
+                                 alt="ONE DOCK dashboard mockup"
+                                 class="w-full h-40 sm:h-48 object-cover transition duration-300 group-hover:scale-105"
+                                 loading="lazy" />
+                            <span class="absolute top-3 left-3 text-[10px] sm:text-xs px-2 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                                Hackathon Winner
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 id="proj-one-dock-title" class="text-lg sm:text-xl font-bold mb-2 text-white">
+                                ONE DOCK — Smart Logistics
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300 mb-3">
+                                Full-stack hackathon project: Real-time dock management with inventory tracking, auth, and analytics dashboard for efficient operations.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-[10px] sm:text-xs mb-3">
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">React</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Node.js</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">MongoDB</span>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4 text-xs sm:text-sm">
+                                <a href="#"
+                                   data-project="one-dock"
+                                   data-modal-toggle
+                                   class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">
+                                    View case study →
+                                </a>
+                                <a href="https://github.com/rohitcodes101/one-dock"
+                                   class="text-slate-400 hover:text-violet-300 transition"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group"
+                         role="article" aria-labelledby="proj-ria-title">
+                        <div class="relative">
+                            <img src="./media/voice-assistant.png"
+                                 alt="RIA Voice Assistant UI mockup"
+                                 class="w-full h-40 sm:h-48 object-cover transition duration-300 group-hover:scale-105"
+                                 loading="lazy" />
+                            <span class="absolute top-3 left-3 text-[10px] sm:text-xs px-2 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                                Team Lead
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 id="proj-ria-title" class="text-lg sm:text-xl font-bold mb-2 text-white">
+                                RIA — Voice Assistant
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300 mb-3">
+                                Shipped a Python-based AI voice assistant using OpenAI API + gTTS, coordinating a 26-member team for demo-ready reliability.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-[10px] sm:text-xs mb-3">
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">OpenAI API</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">gTTS</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Python</span>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4 text-xs sm:text-sm">
+                                <a href="#"
+                                   data-project="ria"
+                                   data-modal-toggle
+                                   class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">
+                                    View case study →
+                                </a>
+                                <a href="https://github.com/rohitcodes101/ria-voice-assistant"
+                                   class="text-slate-400 hover:text-violet-300 transition"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group"
+                         role="article" aria-labelledby="proj-intruder-title">
+                        <div class="relative">
+                            <img src="https://picsum.photos/600/400?random=2"
+                                 alt="Intruder detection system mockup"
+                                 class="w-full h-40 sm:h-48 object-cover transition duration-300 group-hover:scale-105"
+                                 loading="lazy" />
+                            <span class="absolute top-3 left-3 text-[10px] sm:text-xs px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                Prototype → Mobile
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 id="proj-intruder-title" class="text-lg sm:text-xl font-bold mb-2 text-white">
+                                Intruder Detector System
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300 mb-3">
+                                Built a real-time CV pipeline prototype in Streamlit and migrated core functionality to a Kotlin mobile app, proving an end-to-end path to deployment.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-[10px] sm:text-xs mb-3">
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Streamlit</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">OpenCV</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Kotlin</span>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4 text-xs sm:text-sm">
+                                <a href="#"
+                                   data-project="intruder"
+                                   data-modal-toggle
+                                   class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">
+                                    View case study →
+                                </a>
+                                <a href="https://github.com/rohitcodes101/intruder-detector/releases/download/v1.0/app-debug.apk"
+                                   class="text-slate-400 hover:text-violet-300 transition"
+                                   target="_blank" rel="noopener noreferrer">
+                                    APK Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group"
+                         role="article" aria-labelledby="proj-fr-title">
+                        <div class="relative">
+                            <img src="https://picsum.photos/600/400?random=3"
+                                 alt="Face recognition pipeline mockup"
+                                 class="w-full h-40 sm:h-48 object-cover transition duration-300 group-hover:scale-105"
+                                 loading="lazy" />
+                            <span class="absolute top-3 left-3 text-[10px] sm:text-xs px-2 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+                                End-to-End
+                            </span>
+                        </div>
+                        <div class="p-4 sm:p-6">
+                            <h3 id="proj-fr-title" class="text-lg sm:text-xl font-bold mb-2 text-white">
+                                Face Recognition System
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300 mb-3">
+                                Integrated dataset creation, model training, and real-time inference into a single pipeline with Python, OpenCV, and Flask for rapid experiments.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-[10px] sm:text-xs mb-3">
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Python</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">OpenCV</span>
+                                <span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Flask</span>
+                            </div>
+                            <div class="flex items-center flex-wrap gap-4 text-xs sm:text-sm">
+                                <a href="#"
+                                   data-project="face-rec"
+                                   data-modal-toggle
+                                   class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">
+                                    View case study →
+                                </a>
+                                <a href="https://github.com/rohitcodes101/face-recognition-system"
+                                   class="text-slate-400 hover:text-violet-300 transition"
+                                   target="_blank" rel="noopener noreferrer">
+                                    Code Sample
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact"
+                 class="py-20 sm:py-24 px-4 sm:px-6 bg-slate-900 relative overflow-hidden"
+                 role="region" aria-labelledby="contact-heading">
+            <canvas id="contact-canvas" class="opacity-30" aria-hidden="true"></canvas>
+            <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,rgba(139,92,246,0.10),transparent_60%)]"></div>
+            <div class="max-w-3xl mx-auto text-center relative z-10" data-fade-in>
+                <h2 id="contact-heading" class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 text-violet-400">
+                    Let's Create Together
+                </h2>
+                <div class="mb-3 flex flex-wrap items-center justify-center gap-2 text-[10px] sm:text-xs">
+                    <span class="px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                        Open to full-time & select projects
                     </span>
-                </h1>
-            </div>
-            <div data-fade-in data-delay="0.2">
-                <p class="text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto mb-8">
-                    I build robust, human-centered digital experiences from concept to cloud.
+                    <span class="px-2 py-1 rounded-full bg-slate-800/70 text-slate-300 border border-slate-700">
+                        IST (UTC+5:30)
+                    </span>
+                    <span class="px-2 py-1 rounded-full bg-slate-800/70 text-slate-300 border border-slate-700">
+                        Reply &lt; 24h
+                    </span>
+                </div>
+                <p class="text-base sm:text-lg md:text-xl text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto">
+                    Have an idea, a role, or a tough problem worth solving? Reach out for a fast, thoughtful response.
                 </p>
-            </div>
-            <div data-fade-in data-delay="0.4">
-                <a href="#contact" class="inline-flex items-center gap-2 bg-violet-500 text-slate-900 px-6 py-3 rounded-md text-base font-semibold hover:bg-violet-400 transition-colors duration-200 shadow-lg shadow-violet-500/20 hover:shadow-violet-400/30" aria-label="Connect with Rohit">
-                    Let's connect <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT SECTION (Updated with Lottie Animation) -->
-    <section id="about" class="relative py-24 px-6 bg-gradient-to-b from-slate-900/95 via-slate-900 to-slate-900" aria-labelledby="about-heading">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <!-- About Text -->
-            <div data-fade-in>
-                <h2 id="about-heading" class="text-3xl font-bold mb-6 text-violet-400">About Me</h2>
-                <p class="text-lg text-slate-300 leading-relaxed mb-4">
-                    Product designer–developer turning AI, computer vision, and full-stack complexity into interfaces teams can ship with confidence.
-                </p>
-                <p class="text-slate-300 leading-relaxed mb-6">
-                    With a computer science background, my work focuses on human-centred problem solving: frame the problem, prototype fast, validate with users, and deliver robust systems that scale from web to mobile.
-                </p>
-                <div class="space-y-3 mb-8">
-                    <div class="flex items-start gap-3"><span class="text-violet-400 mt-1">•</span><p class="text-slate-300">Led a 26-member team on a Python-based AI voice assistant and a real-time intruder-detection system with OpenCV.</p></div>
-                    <div class="flex items-start gap-3"><span class="text-violet-400 mt-1">•</span><p class="text-slate-300">Migrated a CV prototype from Streamlit to a Kotlin mobile app, delivering a working path from concept to deployment.</p></div>
-                    <div class="flex items-start gap-3"><span class="text-violet-400 mt-1">•</span><p class="text-slate-300">Interned at Robocoupler, shipping cloud-backed features with a focus on reliability and performance.</p></div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="mailto:padala.rohit12@gmail.com?subject=Let%27s%20connect%20%E2%80%94%20Rohit%20Padala"
+                       class="inline-flex items-center gap-2 bg-violet-500 text-slate-900 font-bold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg shadow-violet-500/30 hover:bg-violet-400 hover:shadow-violet-400/40 hover:scale-[1.02]"
+                       aria-label="Email Rohit">
+                        <i data-lucide="send" class="w-5 h-5"></i> Email me
+                    </a>
+                    <button type="button"
+                            id="copy-email-btn"
+                            class="inline-flex items-center gap-2 bg-slate-800 text-slate-200 font-semibold py-3 px-6 rounded-lg border border-slate-700 hover:border-violet-500/40 hover:text-white transition"
+                            aria-describedby="copy-status" aria-label="Copy email to clipboard">
+                        <i data-lucide="clipboard" class="w-5 h-5"></i> Copy email
+                    </button>
                 </div>
-                <div class="mb-8">
-                    <h3 class="text-base font-semibold text-slate-200 mb-3">Core Tech</h3>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-sm border border-slate-700">Python</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-sm border border-slate-700">OpenCV</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-sm border border-slate-700">Flask</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-sm border border-slate-700">Kotlin</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-sm border border-slate-700">React</span>
-                        <span class="px-3 py-1 rounded-full bg-slate-800/60 text-slate-300 text-sm border border-slate-700">Cloud (GCP/AWS)</span>
-                    </div>
+                <div class="mt-6 flex items-center justify-center gap-5 text-xs sm:text-sm">
+                    <a href="https://www.linkedin.com/in/padala-rohit"
+                       class="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition"
+                       target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+                    </a>
+                    <a href="https://github.com/padalarohit12"
+                       class="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition"
+                       target="_blank" rel="noopener noreferrer">
+                        <i data-lucide="github" class="w-4 h-4"></i> GitHub
+                    </a>
+                    <a href="./ROHIT_Resume.pdf"
+                       class="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition"
+                       target="_blank" rel="noopener noreferrer" aria-label="Open Resume">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> Resume
+                    </a>
                 </div>
-                <div class="flex flex-wrap items-center gap-4">
-                    <a href="#projects" class="bg-violet-500 text-slate-900 font-semibold py-2 px-5 rounded-md hover:bg-violet-400 transition">See selected work</a>
-                    <a href="mailto:padala.rohit12@gmail.com" class="text-violet-400 hover:text-violet-300 font-medium">Collaborate →</a>
+                <p id="copy-status" class="sr-only" aria-live="polite"></p>
+                <div id="copy-toast"
+                     class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-10 bg-slate-800/90 text-slate-100 border border-slate-700 rounded-md px-4 py-2 shadow-lg transition-all duration-300 opacity-0 translate-y-2"
+                     role="status">
+                    Email copied
                 </div>
             </div>
-
-            <!-- Lottie Animation Container (Replaces Timeline) -->
-            <div id="about-lottie-container" class="relative w-full h-[500px] hidden lg:flex items-center justify-center" data-fade-in data-delay="0.2" aria-hidden="true">
-                <dotlottie-wc src="https://lottie.host/7442a4f4-9d79-4aeb-ac49-b0fc116eb57b/Xtl2RagDYb.lottie" style="width: 900px; height: 900px;" autoplay loop></dotlottie-wc>
-            </div>
-        </div>
-    </section>
-    
-    <!-- WORK/EXPERIENCE TIMELINE -->
-    <section id="work" class="py-24 px-6 bg-slate-900">
-        <div class="max-w-3xl mx-auto" data-fade-in>
-            <h2 class="text-3xl font-bold text-center mb-12 highlight-accent">My Journey</h2>
-            <div class="relative border-l-2 border-slate-700 pl-10">
-                <div class="mb-12 group relative">
-                    <div class="absolute -left-3.5 top-1 w-6 h-6 rounded-full border-4 border-slate-900 bg-violet-500 transition-all duration-300 group-hover:scale-125"></div>
-                    <p class="text-sm text-slate-400">Aug 2025 – Sep 2025</p>
-                    <h3 class="text-xl font-bold mt-1 group-hover:text-violet-400 transition-colors">Full-Stack Development Intern — Robocoupler</h3>
-                    <p class="mt-2 text-slate-300">Shipped cloud-backed web features with a focus on reliability, performance, and clean release practices.</p>
-                    <div class="mt-3 flex flex-wrap gap-2 text-xs"><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Full-stack</span><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Cloud</span><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Reliability</span><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Performance</span></div>
-                    <ul class="mt-3 space-y-2 text-slate-300">
-                        <li>• Implemented backend and query optimizations that reduced p95 latency by <b class="text-white">35%</b> and stabilized error rates.</li>
-                        <li>• Added CI checks and rollout guards that cut post-release incidents by <b class="text-white">40%</b> over multiple releases.</li>
-                        <li>• Partnered with design/product to ship a core feature, improving user task completion by <b class="text-white">28%</b>.</li>
-                    </ul>
-                    <details class="mt-3 text-slate-400 text-sm"><summary class="cursor-pointer hover:text-violet-300">View impact (STAR)</summary><div class="mt-2 space-y-1"><p><b class="text-slate-300">Situation:</b> Production services had intermittent latency spikes and reliability gaps.</p><p><b class="text-slate-300">Task:</b> Improve p95 performance and release safety while shipping new features.</p><p><b class="text-slate-300">Action:</b> Profiled hotspots, added caching, introduced CI gates, and aligned on performance SLOs.</p><p><b class="text-slate-300">Result:</b> Achieved significant latency reduction and fewer incidents while shipping a key feature with measurable adoption.</p></div></details>
-                </div>
-                <div class="mb-12 group relative">
-                    <div class="absolute -left-3.5 top-1 w-6 h-6 rounded-full border-4 border-slate-900 bg-violet-500 transition-all duration-300 group-hover:scale-125"></div>
-                    <p class="text-sm text-slate-400">June 2025 – August 2025</p>
-                    <h3 class="text-xl font-bold mt-1 group-hover:text-violet-400 transition-colors">Team Leader — AI & CV Projects</h3>
-                    <p class="mt-2 text-slate-300">Led a 26-person team to design, build, and ship working prototypes in AI voice and real-time computer vision.</p>
-                    <div class="mt-3 flex flex-wrap gap-2 text-xs"><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">26 teammates</span><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">Realtime CV</span><span class="px-2 py-1 rounded-full bg-slate-800/60 border border-slate-700 text-slate-300">OpenCV + ML</span></div>
-                    <ul class="mt-3 space-y-2 text-slate-300">
-                        <li>• Delivered a Python AI voice assistant (OpenAI API, gTTS) and a real-time intruder-detection pipeline (OpenCV/ML).</li>
-                        <li>• Defined sprints and integration checkpoints across design, backend, and deployment to ensure predictable delivery.</li>
-                        <li>• Tuned models and thresholds to achieve target precision/recall within real-time latency budgets for live demos.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto" data-fade-in>
-            <h2 class="text-3xl font-bold text-center mb-12 highlight-accent">Selected Works</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
-                <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group" role="article" aria-labelledby="proj-one-dock-title">
-                    <div class="relative"><img src="./media/onedock.png" alt="ONE DOCK dashboard mockup" class="w-full h-48 object-cover transition duration-300 group-hover:scale-105" loading="lazy" /><span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">Hackathon Winner</span></div>
-                    <div class="p-6">
-                        <h3 id="proj-one-dock-title" class="text-xl font-bold mb-2 text-white">ONE DOCK — Smart Logistics</h3>
-                        <p class="text-slate-300 mb-3">Full-stack hackathon project: Real-time dock management with inventory tracking, auth, and analytics dashboard for efficient operations.</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-3"><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">React</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Node.js</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">MongoDB</span></div>
-                        <div class="flex items-center gap-4 text-sm"><a href="#" data-project="one-dock" data-modal-toggle class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">View case study →</a><a href="https://github.com/rohitcodes101/one-dock" class="text-slate-400 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer">Live Demo</a></div>
-                    </div>
-                </div>
-                <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group" role="article" aria-labelledby="proj-ria-title">
-                    <div class="relative"><img src="./media/voice-assistant.png" alt="RIA Voice Assistant UI mockup" class="w-full h-48 object-cover transition duration-300 group-hover:scale-105" loading="lazy" /><span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">Team Lead</span></div>
-                    <div class="p-6">
-                        <h3 id="proj-ria-title" class="text-xl font-bold mb-2 text-white">RIA — Voice Assistant</h3>
-                        <p class="text-slate-300 mb-3">Shipped a Python-based AI voice assistant using OpenAI API + gTTS, coordinating a 26-member team for demo-ready reliability.</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-3"><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">OpenAI API</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">gTTS</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Python</span></div>
-                        <div class="flex items-center gap-4 text-sm"><a href="#" data-project="ria" data-modal-toggle class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">View case study →</a><a href="https://github.com/rohitcodes101/ria-voice-assistant" class="text-slate-400 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer">Demo</a></div>
-                    </div>
-                </div>
-                <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group" role="article" aria-labelledby="proj-intruder-title">
-                    <div class="relative"><img src="https://picsum.photos/600/400?random=2" alt="Intruder detection system mockup" class="w-full h-48 object-cover transition duration-300 group-hover:scale-105" loading="lazy" /><span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Prototype → Mobile</span></div>
-                    <div class="p-6">
-                        <h3 id="proj-intruder-title" class="text-xl font-bold mb-2 text-white">Intruder Detector System</h3>
-                        <p class="text-slate-300 mb-3">Built a real-time CV pipeline prototype in Streamlit and migrated core functionality to a Kotlin mobile app, proving an end-to-end path to deployment.</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-3"><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Streamlit</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">OpenCV</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Kotlin</span></div>
-                        <div class="flex items-center gap-4 text-sm"><a href="#" data-project="intruder" data-modal-toggle class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">View case study →</a><a href="https://github.com/rohitcodes101/intruder-detector/releases/download/v1.0/app-debug.apk" class="text-slate-400 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer">APK Demo</a></div>
-                    </div>
-                </div>
-                <div class="bg-slate-800/60 rounded-xl overflow-hidden transform transition duration-500 shadow-lg border border-slate-700 hover:border-violet-500/40 ring-1 ring-white/5 group" role="article" aria-labelledby="proj-fr-title">
-                     <div class="relative"><img src="https://picsum.photos/600/400?random=3" alt="Face recognition pipeline mockup" class="w-full h-48 object-cover transition duration-300 group-hover:scale-105" loading="lazy" /><span class="absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">End-to-End</span></div>
-                    <div class="p-6">
-                        <h3 id="proj-fr-title" class="text-xl font-bold mb-2 text-white">Face Recognition System</h3>
-                        <p class="text-slate-300 mb-3">Integrated dataset creation, model training, and real-time inference into a single pipeline with Python, OpenCV, and Flask for rapid experiments.</p>
-                        <div class="flex flex-wrap gap-2 text-xs mb-3"><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Python</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">OpenCV</span><span class="px-2 py-1 rounded-full bg-slate-900/60 border border-slate-700">Flask</span></div>
-                        <div class="flex items-center gap-4 text-sm"><a href="#" data-project="face-rec" data-modal-toggle class="font-semibold text-violet-400 hover:text-violet-300 transition cursor-pointer">View case study →</a><a href="https://github.com/rohitcodes101/face-recognition-system" class="text-slate-400 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer">Code Sample</a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 px-6 bg-slate-900 relative overflow-hidden" role="region" aria-labelledby="contact-heading">
-        <canvas id="contact-canvas" class="opacity-30" aria-hidden="true"></canvas>
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_100%,rgba(139,92,246,0.10),transparent_60%)]"></div>
-        <div class="max-w-3xl mx-auto text-center relative z-10" data-fade-in>
-            <h2 id="contact-heading" class="text-3xl sm:text-4xl font-extrabold mb-4 text-violet-400">Let's Create Together</h2>
-            <div class="mb-3 flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span class="px-2 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Open to full-time & select projects</span>
-                <span class="px-2 py-1 rounded-full bg-slate-800/70 text-slate-300 border border-slate-700">IST (UTC+5:30)</span>
-                <span class="px-2 py-1 rounded-full bg-slate-800/70 text-slate-300 border border-slate-700">Reply &lt; 24h</span>
-            </div>
-            <p class="text-lg sm:text-xl text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto">Have an idea, a role, or a tough problem worth solving? Reach out for a fast, thoughtful response.</p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a href="mailto:padala.rohit12@gmail.com?subject=Let%27s%20connect%20%E2%80%94%20Rohit%20Padala" class="inline-flex items-center gap-2 bg-violet-500 text-slate-900 font-bold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg shadow-violet-500/30 hover:bg-violet-400 hover:shadow-violet-400/40 hover:scale-[1.02]" aria-label="Email Rohit">
-                    <i data-lucide="send" class="w-5 h-5"></i> Email me
-                </a>
-                <button type="button" id="copy-email-btn" class="inline-flex items-center gap-2 bg-slate-800 text-slate-200 font-semibold py-3 px-6 rounded-lg border border-slate-700 hover:border-violet-500/40 hover:text-white transition" aria-describedby="copy-status" aria-label="Copy email to clipboard">
-                    <i data-lucide="clipboard" class="w-5 h-5"></i> Copy email
-                </button>
-            </div>
-            <div class="mt-6 flex items-center justify-center gap-5 text-sm">
-                <a href="https://www.linkedin.com/in/padala-rohit" class="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer"><i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn</a>
-                <a href="https://github.com/padalarohit12" class="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer"><i data-lucide="github" class="w-4 h-4"></i> GitHub</a>
-                <a href="./ROHIT_Resume.pdf" class="inline-flex items-center gap-2 text-slate-300 hover:text-violet-300 transition" target="_blank" rel="noopener noreferrer" aria-label="Open Resume"><i data-lucide="file-text" class="w-4 h-4"></i> Resume</a>
-            </div>
-            <p id="copy-status" class="sr-only" aria-live="polite"></p>
-            <div id="copy-toast" class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-10 bg-slate-800/90 text-slate-100 border border-slate-700 rounded-md px-4 py-2 shadow-lg transition-all duration-300 opacity-0 translate-y-2" role="status">Email copied</div>
-        </div>
-    </section>
+        </section>
 
     </main>
 
     <!-- FOOTER -->
-    <footer class="text-center py-8 border-t border-slate-800 text-slate-500">
+    <footer class="text-center py-8 border-t border-slate-800 text-slate-500 text-xs sm:text-sm">
         <p>&copy; <span id="footer-year"></span> Rohit Padala. All Rights Reserved.</p>
     </footer>
 
@@ -287,105 +620,369 @@
     <script>
     document.addEventListener('DOMContentLoaded', function () {
         const projects = {
-            'one-dock': { title: 'ONE DOCK — Smart Dock Management', image: 'https://picsum.photos/800/600?random=10', problem: 'Logistics teams faced inefficiencies in dock management, leading to delays, inventory errors, and poor visibility into operations.', role: 'Led full-stack development as hackathon team lead: Designed UI/UX, implemented backend, and deployed the MVP.', process: 'Started with user interviews and wireframing in Figma. Built responsive dashboard with React, secured APIs with Node.js/JWT, integrated MongoDB for real-time data. Tested with simulated logistics scenarios and iterated based on feedback.', solution: 'A web app featuring real-time tracking, user authentication, notifications, and analytics dashboard. Includes architectural diagrams for scalability.', impact: 'Reduced simulated processing time by 50%; won 1st place in hackathon for innovation in logistics tech. Deployed to Vercel for live demo.', tech: ['React', 'Node.js', 'MongoDB', 'JWT Auth'], demo: 'https://one-dock-demo.vercel.app', repo: 'https://github.com/rohitcodes101/one-dock' },
-            'ria': { title: 'RIA — AI Voice Assistant', image: 'https://picsum.photos/800/600?random=1', problem: 'Teams needed a reliable, demo-ready AI voice assistant for internal tools, but integration with OpenAI and TTS was fragmented.', role: 'Team lead for 26 members: Coordinated development, optimized integrations, ensured real-time performance.', process: 'Researched APIs, prototyped in Python, divided tasks into sprints (frontend UI, backend logic, deployment). Debugged latency issues and validated with user testing.', solution: 'Python app with OpenAI for NLP, gTTS for synthesis, and Streamlit UI. Includes code snippets for key modules.', impact: 'Achieved sub-2s response time; successfully demoed to stakeholders, enabling team adoption for prototyping.', tech: ['Python', 'OpenAI API', 'gTTS', 'Streamlit'], demo: 'https://github.com/rohitcodes101/ria-voice-assistant', repo: 'https://github.com/rohitcodes101/ria-voice-assistant' },
-            'intruder': { title: 'Intruder Detector System', image: 'https://picsum.photos/800/600?random=2', problem: 'Security systems lacked real-time detection; needed migration from web prototype to mobile for on-device use.', role: 'Sole developer: Built prototype, optimized CV models, ported to Android.', process: 'Used OpenCV for detection, iterated on accuracy thresholds. Converted Streamlit to Kotlin with CameraX integration. Tested on real hardware for edge cases.', solution: 'Real-time face/intruder detection app with database storage. Features architectural diagram and APK build instructions.', impact: 'Improved detection accuracy to 95%; enabled mobile deployment, reducing dependency on web servers.', tech: ['OpenCV', 'Streamlit', 'Kotlin', 'Android Studio'], demo: 'https://github.com/rohitcodes101/intruder-detector/releases/download/v1.0/app-debug.apk', repo: 'https://github.com/rohitcodes101/intruder-detector' },
-            'face-rec': { title: 'Face Recognition System', image: 'https://picsum.photos/800/600?random=3', problem: 'Fragmented face recognition workflows; required integrated pipeline for dataset to inference.', role: 'Full-stack implementation: Handled ML training, backend serving, and UI.', process: 'Curated dataset, trained models with scikit-learn, built Flask API for inference. Added real-time camera feed and error handling.', solution: 'End-to-end system with UI for capture, recognition, and results. Includes code snippets and deployment guide.', impact: 'Processed 100+ faces/min with 98% accuracy; streamlined experiments, saving 20+ hours per iteration.', tech: ['Python', 'OpenCV', 'Flask', 'scikit-learn'], demo: 'https://github.com/rohitcodes101/face-recognition-system', repo: 'https://github.com/rohitcodes101/face-recognition-system' }
+            'one-dock': {
+                title: 'ONE DOCK — Smart Dock Management',
+                image: 'https://picsum.photos/800/600?random=10',
+                problem: 'Logistics teams faced inefficiencies in dock management, leading to delays, inventory errors, and poor visibility into operations.',
+                role: 'Led full-stack development as hackathon team lead: Designed UI/UX, implemented backend, and deployed the MVP.',
+                process: 'Started with user interviews and wireframing in Figma. Built responsive dashboard with React, secured APIs with Node.js/JWT, integrated MongoDB for real-time data. Tested with simulated logistics scenarios and iterated based on feedback.',
+                solution: 'A web app featuring real-time tracking, user authentication, notifications, and analytics dashboard. Includes architectural diagrams for scalability.',
+                impact: 'Reduced simulated processing time by 50%; won 1st place in hackathon for innovation in logistics tech. Deployed to Vercel for live demo.',
+                tech: ['React', 'Node.js', 'MongoDB', 'JWT Auth'],
+                demo: 'https://one-dock-demo.vercel.app',
+                repo: 'https://github.com/rohitcodes101/one-dock'
+            },
+            'ria': {
+                title: 'RIA — AI Voice Assistant',
+                image: 'https://picsum.photos/800/600?random=1',
+                problem: 'Teams needed a reliable, demo-ready AI voice assistant for internal tools, but integration with OpenAI and TTS was fragmented.',
+                role: 'Team lead for 26 members: Coordinated development, optimized integrations, ensured real-time performance.',
+                process: 'Researched APIs, prototyped in Python, divided tasks into sprints (frontend UI, backend logic, deployment). Debugged latency issues and validated with user testing.',
+                solution: 'Python app with OpenAI for NLP, gTTS for synthesis, and Streamlit UI. Includes code snippets for key modules.',
+                impact: 'Achieved sub-2s response time; successfully demoed to stakeholders, enabling team adoption for prototyping.',
+                tech: ['Python', 'OpenAI API', 'gTTS', 'Streamlit'],
+                demo: 'https://github.com/rohitcodes101/ria-voice-assistant',
+                repo: 'https://github.com/rohitcodes101/ria-voice-assistant'
+            },
+            'intruder': {
+                title: 'Intruder Detector System',
+                image: 'https://picsum.photos/800/600?random=2',
+                problem: 'Security systems lacked real-time detection; needed migration from web prototype to mobile for on-device use.',
+                role: 'Sole developer: Built prototype, optimized CV models, ported to Android.',
+                process: 'Used OpenCV for detection, iterated on accuracy thresholds. Converted Streamlit to Kotlin with CameraX integration. Tested on real hardware for edge cases.',
+                solution: 'Real-time face/intruder detection app with database storage. Features architectural diagram and APK build instructions.',
+                impact: 'Improved detection accuracy to 95%; enabled mobile deployment, reducing dependency on web servers.',
+                tech: ['OpenCV', 'Streamlit', 'Kotlin', 'Android Studio'],
+                demo: 'https://github.com/rohitcodes101/intruder-detector/releases/download/v1.0/app-debug.apk',
+                repo: 'https://github.com/rohitcodes101/intruder-detector'
+            },
+            'face-rec': {
+                title: 'Face Recognition System',
+                image: 'https://picsum.photos/800/600?random=3',
+                problem: 'Fragmented face recognition workflows; required integrated pipeline for dataset to inference.',
+                role: 'Full-stack implementation: Handled ML training, backend serving, and UI.',
+                process: 'Curated dataset, trained models with scikit-learn, built Flask API for inference. Added real-time camera feed and error handling.',
+                solution: 'End-to-end system with UI for capture, recognition, and results. Includes code snippets and deployment guide.',
+                impact: 'Processed 100+ faces/min with 98% accuracy; streamlined experiments, saving 20+ hours per iteration.',
+                tech: ['Python', 'OpenCV', 'Flask', 'scikit-learn'],
+                demo: 'https://github.com/rohitcodes101/face-recognition-system',
+                repo: 'https://github.com/rohitcodes101/face-recognition-system'
+            }
         };
+
         function initProjectModals() {
-            const modal = document.getElementById('project-modal'), content = document.getElementById('modal-content'), closeBtn = document.getElementById('close-modal'), links = document.querySelectorAll('[data-modal-toggle]');
+            const modal = document.getElementById('project-modal'),
+                  content = document.getElementById('modal-content'),
+                  closeBtn = document.getElementById('close-modal'),
+                  links = document.querySelectorAll('[data-modal-toggle]');
+
             function showModal(projectId) {
-                const proj = projects[projectId]; if (!proj) return;
-                content.innerHTML = `<h2 class="text-3xl font-bold mb-4 text-white">${proj.title}</h2><img src="${proj.image}" alt="${proj.title} visual" class="w-full rounded-lg mb-6 shadow-lg" loading="lazy" /><div class="space-y-6 text-slate-300"><section><h3 class="text-xl font-semibold text-violet-400 mb-2">The Problem</h3><p>${proj.problem}</p></section><section><h3 class="text-xl font-semibold text-violet-400 mb-2">My Role</h3><p>${proj.role}</p></section><section><h3 class="text-xl font-semibold text-violet-400 mb-2">The Process</h3><p>${proj.process}</p></section><section><h3 class="text-xl font-semibold text-violet-400 mb-2">The Solution</h3><p>${proj.solution}</p><div class="flex flex-wrap gap-2 mt-2">${proj.tech.map(t => `<span class="px-2 py-1 rounded bg-slate-800 text-sm">${t}</span>`).join('')}</div></section><section><h3 class="text-xl font-semibold text-violet-400 mb-2">The Impact</h3><p>${proj.impact}</p></section><div class="flex gap-4 mt-6 pt-4 border-t border-slate-700"><a href="${proj.demo}" class="bg-violet-500 text-white px-4 py-2 rounded hover:bg-violet-400 transition" target="_blank" rel="noopener noreferrer">Live Demo</a><a href="${proj.repo}" class="text-violet-400 hover:text-violet-300" target="_blank" rel="noopener noreferrer">GitHub Repo</a></div></div>`;
+                const proj = projects[projectId];
+                if (!proj) return;
+
+                content.innerHTML =
+                    `<h2 class="text-2xl sm:text-3xl font-bold mb-4 text-white">${proj.title}</h2>
+                    <img src="${proj.image}" alt="${proj.title} visual" class="w-full rounded-lg mb-6 shadow-lg" loading="lazy" />
+                    <div class="space-y-6 text-sm sm:text-base text-slate-300">
+                        <section>
+                            <h3 class="text-lg sm:text-xl font-semibold text-violet-400 mb-2">The Problem</h3>
+                            <p>${proj.problem}</p>
+                        </section>
+                        <section>
+                            <h3 class="text-lg sm:text-xl font-semibold text-violet-400 mb-2">My Role</h3>
+                            <p>${proj.role}</p>
+                        </section>
+                        <section>
+                            <h3 class="text-lg sm:text-xl font-semibold text-violet-400 mb-2">The Process</h3>
+                            <p>${proj.process}</p>
+                        </section>
+                        <section>
+                            <h3 class="text-lg sm:text-xl font-semibold text-violet-400 mb-2">The Solution</h3>
+                            <p>${proj.solution}</p>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${proj.tech.map(t => `<span class="px-2 py-1 rounded bg-slate-800 text-xs sm:text-sm">${t}</span>`).join('')}
+                            </div>
+                        </section>
+                        <section>
+                            <h3 class="text-lg sm:text-xl font-semibold text-violet-400 mb-2">The Impact</h3>
+                            <p>${proj.impact}</p>
+                        </section>
+                        <div class="flex flex-wrap gap-4 mt-6 pt-4 border-t border-slate-700">
+                            <a href="${proj.demo}" class="bg-violet-500 text-white px-4 py-2 rounded text-sm hover:bg-violet-400 transition" target="_blank" rel="noopener noreferrer">
+                                Live Demo
+                            </a>
+                            <a href="${proj.repo}" class="text-violet-400 text-sm hover:text-violet-300" target="_blank" rel="noopener noreferrer">
+                                GitHub Repo
+                            </a>
+                        </div>
+                    </div>`;
+
                 if (window.lucide) window.lucide.createIcons();
                 modal.classList.remove('hidden');
                 modal.setAttribute('aria-hidden', 'false');
             }
-            function hideModal() { modal.classList.add('hidden'); modal.setAttribute('aria-hidden', 'true'); }
-            links.forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); showModal(link.dataset.project); }); });
+
+            function hideModal() {
+                modal.classList.add('hidden');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showModal(link.dataset.project);
+                });
+            });
+
             closeBtn.addEventListener('click', hideModal);
-            modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideModal(); });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) hideModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') hideModal();
+            });
         }
+
         function initCore() {
             if (window.lucide) window.lucide.createIcons();
             const footerYear = document.getElementById('footer-year');
             if (footerYear) footerYear.textContent = new Date().getFullYear();
         }
+
         function initMobileNav() {
-            const btn = document.getElementById('nav-toggle'), drawer = document.getElementById('mobile-drawer'); if (!btn || !drawer) return;
-            const close = () => { drawer.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }, open = () => { drawer.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); };
-            btn.addEventListener('click', (e) => { e.stopPropagation(); drawer.classList.contains('hidden') ? open() : close(); });
-            drawer.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+            const btn = document.getElementById('nav-toggle'),
+                  drawer = document.getElementById('mobile-drawer');
+
+            if (!btn || !drawer) return;
+
+            const close = () => {
+                drawer.classList.add('hidden');
+                btn.setAttribute('aria-expanded', 'false');
+            };
+
+            const open = () => {
+                drawer.classList.remove('hidden');
+                btn.setAttribute('aria-expanded', 'true');
+            };
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                drawer.classList.contains('hidden') ? open() : close();
+            });
+
+            drawer.addEventListener('click', (e) => {
+                if (e.target.closest('a')) close();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') close();
+            });
+
             document.addEventListener('click', (e) => {
                 const isVisible = !drawer.classList.contains('hidden');
                 if (isVisible && !drawer.contains(e.target) && e.target !== btn) close();
             });
         }
+
         function initNavScrollSpy() {
-            const sections = document.querySelectorAll("section[id]"), navLinks = document.querySelectorAll(".nav-link");
+            const sections = document.querySelectorAll("section[id]"),
+                  navLinks = document.querySelectorAll(".nav-link");
+
             window.addEventListener("scroll", () => {
                 let current = "";
-                sections.forEach(section => { if (pageYOffset >= section.offsetTop - 75) current = section.getAttribute("id"); });
+                sections.forEach(section => {
+                    if (pageYOffset >= section.offsetTop - 90) {
+                        current = section.getAttribute("id");
+                    }
+                });
+
                 navLinks.forEach(link => {
-                    link.classList.remove("active", "bg-white/10", "text-white"); link.setAttribute('aria-current', 'false');
-                    if (link.getAttribute("href").substring(1) === current) { link.classList.add("active", "bg-white/10", "text-white"); link.setAttribute('aria-current', 'page'); }
+                    link.classList.remove("active", "bg-white/10", "text-white");
+                    link.setAttribute('aria-current', 'false');
+                    const hrefId = link.getAttribute("href").substring(1);
+                    if (hrefId === current) {
+                        link.classList.add("active", "bg-white/10", "text-white");
+                        link.setAttribute('aria-current', 'page');
+                    }
                 });
             });
         }
+
         function initRotatingText() {
-            const el = document.getElementById('rotating-text'); if (!el) return;
-            const texts = ['AI Developer', 'Cloud Enthusiast', 'Full-Stack Engineer']; let index = 0;
+            const el = document.getElementById('rotating-text');
+            if (!el || !window.gsap) return;
+
+            const texts = ['AI Developer', 'Cloud Enthusiast', 'Full-Stack Engineer'];
+            let index = 0;
+
             function showWord(word) {
                 el.innerHTML = '';
-                word.split('').forEach(char => { const span = document.createElement('span'); span.className = 'rotating-text-char'; span.textContent = char === ' ' ? '\u00A0' : char; el.appendChild(span); });
-                gsap.to(el.children, { opacity: 1, y: 0, stagger: 0.03, duration: 0.6, ease: "power2.out" });
+                word.split('').forEach(char => {
+                    const span = document.createElement('span');
+                    span.className = 'rotating-text-char';
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    el.appendChild(span);
+                });
+                gsap.to(el.children, {
+                    opacity: 1,
+                    y: 0,
+                    stagger: 0.03,
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
             }
-            function rotate() { gsap.to(el.children, { opacity: 0, y: -20, duration: 0.4, ease: "power2.in", onComplete: () => { index = (index + 1) % texts.length; showWord(texts[index]); } }); }
-            showWord(texts[index]); setInterval(rotate, 2500);
+
+            function rotate() {
+                if (!el.children.length) return;
+                gsap.to(el.children, {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.4,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        index = (index + 1) % texts.length;
+                        showWord(texts[index]);
+                    }
+                });
+            }
+
+            showWord(texts[index]);
+            setInterval(rotate, 2500);
         }
+
         function initScrollAnimations() {
+            if (!window.gsap || !window.ScrollTrigger) return;
             gsap.registerPlugin(ScrollTrigger);
             gsap.utils.toArray("[data-fade-in]").forEach(el => {
-                gsap.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", delay: parseFloat(el.dataset.delay) || 0, scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" } });
+                gsap.fromTo(el,
+                    { opacity: 0, y: 40 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power3.out",
+                        delay: parseFloat(el.dataset.delay) || 0,
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        }
+                    }
+                );
             });
         }
+
         function initContactSection() {
             const canvas = document.getElementById('contact-canvas');
-            if(canvas) {
-                const ctx = canvas.getContext('2d'); let dots = []; const DOT_COUNT = 80, LINE_DISTANCE = 100;
-                const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; createDots(); };
-                const createDots = () => { dots = []; for (let i = 0; i < DOT_COUNT; i++) dots.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: 1 + Math.random(), speedX: (Math.random() - 0.5) * 0.2, speedY: (Math.random() - 0.5) * 0.2, opacity: 0.2 + Math.random() * 0.3 }); };
+            if (canvas) {
+                const ctx = canvas.getContext('2d');
+                let dots = [];
+                const DOT_COUNT = 70;
+                const LINE_DISTANCE = 90;
+
+                const resize = () => {
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = canvas.offsetHeight;
+                    createDots();
+                };
+
+                const createDots = () => {
+                    dots = [];
+                    for (let i = 0; i < DOT_COUNT; i++) {
+                        dots.push({
+                            x: Math.random() * canvas.width,
+                            y: Math.random() * canvas.height,
+                            radius: 1 + Math.random(),
+                            speedX: (Math.random() - 0.5) * 0.2,
+                            speedY: (Math.random() - 0.5) * 0.2,
+                            opacity: 0.2 + Math.random() * 0.3
+                        });
+                    }
+                };
+
                 const animate = () => {
                     ctx.clearRect(0, 0, canvas.width, canvas.height);
-                    for (let i = 0; i < DOT_COUNT; i++) { for (let j = i + 1; j < DOT_COUNT; j++) { const dist = Math.sqrt((dots[i].x - dots[j].x)**2 + (dots[i].y - dots[j].y)**2); if (dist < LINE_DISTANCE) { ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - dist / LINE_DISTANCE)})`; ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y); ctx.stroke(); } } }
-                    dots.forEach(dot => { dot.x += dot.speedX; dot.y += dot.speedY; if (dot.x < 0 || dot.x > canvas.width) dot.speedX *= -1; if (dot.y < 0 || dot.y > canvas.height) dot.speedY *= -1; ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2); ctx.fillStyle = `rgba(139, 92, 246, ${dot.opacity})`; ctx.fill(); });
+                    for (let i = 0; i < DOT_COUNT; i++) {
+                        for (let j = i + 1; j < DOT_COUNT; j++) {
+                            const dist = Math.sqrt(
+                                (dots[i].x - dots[j].x) ** 2 +
+                                (dots[i].y - dots[j].y) ** 2
+                            );
+                            if (dist < LINE_DISTANCE) {
+                                ctx.strokeStyle =
+                                    `rgba(255, 255, 255, ${0.15 * (1 - dist / LINE_DISTANCE)})`;
+                                ctx.lineWidth = 0.5;
+                                ctx.beginPath();
+                                ctx.moveTo(dots[i].x, dots[i].y);
+                                ctx.lineTo(dots[j].x, dots[j].y);
+                                ctx.stroke();
+                            }
+                        }
+                    }
+
+                    dots.forEach(dot => {
+                        dot.x += dot.speedX;
+                        dot.y += dot.speedY;
+
+                        if (dot.x < 0 || dot.x > canvas.width) dot.speedX *= -1;
+                        if (dot.y < 0 || dot.y > canvas.height) dot.speedY *= -1;
+
+                        ctx.beginPath();
+                        ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(139, 92, 246, ${dot.opacity})`;
+                        ctx.fill();
+                    });
+
                     requestAnimationFrame(animate);
                 };
-                window.addEventListener('resize', resize); resize(); animate();
+
+                window.addEventListener('resize', resize);
+                resize();
+                animate();
             }
-            const copyBtn = document.getElementById('copy-email-btn'), toast = document.getElementById('copy-toast');
-            if(copyBtn && toast) {
+
+            const copyBtn = document.getElementById('copy-email-btn'),
+                  toast = document.getElementById('copy-toast');
+
+            if (copyBtn && toast) {
                 copyBtn.addEventListener('click', () => {
-                    // consistent email used across the site
                     const email = 'padala.rohit12@gmail.com';
                     if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(email).then(() => {
-                            toast.classList.remove('opacity-0', 'translate-y-2'); toast.classList.add('opacity-100', 'translate-y-0');
-                            setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-2'); }, 2000);
-                        }).catch(() => {
-                            // fallback: show a brief focusable status
-                            const status = document.getElementById('copy-status');
-                            if(status) { status.classList.remove('sr-only'); status.textContent = 'Copy failed — please copy manually.'; setTimeout(()=>{ status.classList.add('sr-only'); status.textContent=''; }, 2500); }
-                        });
+                        navigator.clipboard.writeText(email)
+                            .then(() => {
+                                toast.classList.remove('opacity-0', 'translate-y-2');
+                                toast.classList.add('opacity-100', 'translate-y-0');
+                                setTimeout(() => {
+                                    toast.classList.remove('opacity-100', 'translate-y-0');
+                                    toast.classList.add('opacity-0', 'translate-y-2');
+                                }, 2000);
+                            })
+                            .catch(() => {
+                                const status = document.getElementById('copy-status');
+                                if (status) {
+                                    status.classList.remove('sr-only');
+                                    status.textContent = 'Copy failed — please copy manually.';
+                                    setTimeout(() => {
+                                        status.classList.add('sr-only');
+                                        status.textContent = '';
+                                    }, 2500);
+                                }
+                            });
                     } else {
                         const status = document.getElementById('copy-status');
-                        if(status) { status.classList.remove('sr-only'); status.textContent = 'Clipboard not supported in this browser.'; setTimeout(()=>{ status.classList.add('sr-only'); status.textContent=''; }, 2500); }
+                        if (status) {
+                            status.classList.remove('sr-only');
+                            status.textContent = 'Clipboard not supported in this browser.';
+                            setTimeout(() => {
+                                status.classList.add('sr-only');
+                                status.textContent = '';
+                            }, 2500);
+                        }
                     }
                 });
             }
         }
+
         initCore();
         initMobileNav();
         initNavScrollSpy();
@@ -394,7 +991,6 @@
         initContactSection();
         initProjectModals();
 
-        // ensure lucide icons are created after all dynamic setup
         if (window.lucide) window.lucide.createIcons();
     });
     </script>
